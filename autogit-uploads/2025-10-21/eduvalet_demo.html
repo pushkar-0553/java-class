@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduValet</title>
+    <style>
+        /* CSS goes here */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .button {
+            padding: 10px 15px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+        .transaction-history {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>EduValet - Digital Wallet</h1>
+        <h2>Manage Your Account</h2>
+
+        <!-- Wallet Balance Display -->
+        <p>Your Wallet Balance: <span id="wallet-balance">$100.00</span></p>
+
+        <!-- Add Funds Form -->
+        <h3>Add Funds</h3>
+        <input type="number" id="add-funds-input" placeholder="Enter amount">
+        <button class="button" onclick="addFunds()">Add Funds</button>
+
+        <!-- Make a Payment Form -->
+        <h3>Make a Payment</h3>
+        <input type="number" id="payment-input" placeholder="Enter payment amount">
+        <button class="button" onclick="makePayment()">Make Payment</button>
+
+        <!-- Transaction History -->
+        <div class="transaction-history">
+            <h3>Transaction History</h3>
+            <ul id="transaction-list"></ul>
+        </div>
+    </div>
+
+    <script>
+        // Initial Wallet Balance
+        let walletBalance = 100.00;
+        let transactionHistory = [];
+
+        // Function to Add Funds
+        function addFunds() {
+            let amount = parseFloat(document.getElementById('add-funds-input').value);
+            if (!isNaN(amount) && amount > 0) {
+                walletBalance += amount;
+                updateWalletBalance();
+                addTransaction('Added', amount);
+            } else {
+                alert('Please enter a valid amount');
+            }
+        }
+
+        // Function to Make a Payment
+        function makePayment() {
+            let amount = parseFloat(document.getElementById('payment-input').value);
+            if (!isNaN(amount) && amount > 0 && amount <= walletBalance) {
+                walletBalance -= amount;
+                updateWalletBalance();
+                addTransaction('Paid', amount);
+            } else {
+                alert('Insufficient funds or invalid amount');
+            }
+        }
+
+        // Update Wallet Balance Display
+        function updateWalletBalance() {
+            document.getElementById('wallet-balance').textContent = `$${walletBalance.toFixed(2)}`;
+        }
+
+        // Add a Transaction to History
+        function addTransaction(type, amount) {
+            let transaction = `${type} $${amount.toFixed(2)} on ${new Date().toLocaleString()}`;
+            transactionHistory.push(transaction);
+            updateTransactionHistory();
+        }
+
+        // Update Transaction History Display
+        function updateTransactionHistory() {
+            let transactionList = document.getElementById('transaction-list');
+            transactionList.innerHTML = '';
+            transactionHistory.forEach((transaction) => {
+                let listItem = document.createElement('li');
+                listItem.textContent = transaction;
+                transactionList.appendChild(listItem);
+            });
+        }
+    </script>
+</body>
+</html>
